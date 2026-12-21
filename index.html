@@ -398,47 +398,105 @@ footer{
 <a class="whatsapp" href="https://wa.me/918982456359" target="_blank">☘ WhatsApp HR</a>
 
 <script>
+
 const HR_NUMBER = "918982456359";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgUc8W4n8qpghjawWJkXTpTk120Dzxc21rdo9K63P4mvSYwiL4apWHC56_Z-6jeSm4lQ/exec";
 
 function apply(category) {
   const message = "Hello Hire Up Indore, I am interested in " +
     category + " job opportunities. Please share details.";
-  window.open("https://wa.me/" + HR_NUMBER +
-    "?text=" + encodeURIComponent(message), "_blank");
+
+  window.open(
+    "https://wa.me/" + HR_NUMBER + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
 }
 
-document.getElementById("candidateForm").addEventListener("submit",function(e){
+document.getElementById("candidateForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
   const data = {
-    name:document.getElementById("name").value.trim(),
-    phone:document.getElementById("phone").value.trim(),
-    qualification:document.getElementById("qualification").value,
-    experience:document.getElementById("experience").value,
-    category:document.getElementById("category").value,
-    location:document.getElementById("location").value.trim(),
-    details:document.getElementById("details").value.trim()
+    fullName: document.getElementById("name").value.trim(),
+    mobile: document.getElementById("phone").value.trim(),
+    qualification: document.getElementById("qualification").value,
+    experience: document.getElementById("experience").value,
+    category: document.getElementById("category").value,
+    location: document.getElementById("location").value.trim(),
+    details: document.getElementById("details").value.trim()
   };
 
-  if(!/^[6-9][0-9]{9}$/.test(data.phone)){
+  if (!/^[6-9][0-9]{9}$/.test(data.mobile)) {
     alert("Please enter a valid 10-digit mobile number.");
     return;
   }
 
-  const message =
-`NEW CANDIDATE REGISTRATION
-Name: ${data.name}
-Mobile: ${data.phone}
-Qualification: ${data.qualification}
-Experience: ${data.experience}
-Job Category: ${data.category}
-Location: ${data.location}
-Details: ${data.details}`;
+  const submitButton = this.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
 
-  window.open("https://wa.me/" + HR_NUMBER +
-    "?text=" + encodeURIComponent(message), "_blank");
+  let iframe = document.getElementById("crmResponseFrame");
+
+  if (!iframe) {
+    iframe = document.createElement("iframe");
+    iframe.name = "crmResponseFrame";
+    iframe.id = "crmResponseFrame";
+    iframe.style.display = "none";
+    document.body.appendChild(iframe);
+  }
+
+  const crmForm = document.createElement("form");
+  crmForm.method = "POST";
+  crmForm.action = GOOGLE_SCRIPT_URL;
+  crmForm.target = "crmResponseFrame";
+  crmForm.style.display = "none";
+
+  Object.keys(data).forEach(function(key) {
+    if (key === "details") return;
+
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = key;
+    input.value = data[key];
+    crmForm.appendChild(input);
+  });
+
+  document.body.appendChild(crmForm);
+
+  iframe.onload = function() {
+    alert("Registration submitted! Thank you for registering with Hire Up Indore.");
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Registration →";
+    document.getElementById("candidateForm").reset();
+    crmForm.remove();
+    iframe.onload = null;
+  };
+
+  crmForm.submit();
+
+  const message =
+    "NEW CANDIDATE REGISTRATION\n" +
+    "Name: " + data.fullName + "\n" +
+    "Mobile: " + data.mobile + "\n" +
+    "Qualification: " + data.qualification + "\n" +
+    "Experience: " + data.experience + "\n" +
+    "Job Category: " + data.category + "\n" +
+    "Location: " + data.location + "\n" +
+    "Details: " + data.details;
+
+  window.open(
+    "https://wa.me/" + HR_NUMBER + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+
+  setTimeout(function() {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Registration →";
+    crmForm.remove();
+    iframe.onload = null;
+  }, 10000);
 });
 </script>
-
 </body>
 </html>
