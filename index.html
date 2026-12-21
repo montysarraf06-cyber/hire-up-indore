@@ -4,88 +4,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hire Up Indore | Find Your Dream Job</title>
-<meta name="description" content="Find verified job opportunities in Indore with Hire Up Indore. Apply for jobs and start your career.">
+<title>Hire Up Indore | Jobs, Recruitment & Career Support</title>
+<meta name="description" content="Find verified job opportunities in Indore. Banking, BPO, Brands, Finance, Work From Home, Training and Career Support.">
 <style>
+:root {
+  --purple:#45006b;
+  --deep:#26003f;
+  --gold:#ffbd16;
+  --light:#fff9ed;
+  --text:#241333;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;color:#17243b;background:#f6f8fc}
-header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd}
-.logo{font-size:25px;font-weight:800;color:#1455b8}
-nav a{margin-left:22px;text-decoration:none;color:#26354c;font-weight:600}
-.hero{padding:85px 8%;background:linear-gradient(120deg,#103d83,#1878dc);color:white}
-.hero h1{font-size:45px;max-width:650px;line-height:1.2}
-.hero p{font-size:18px;margin:20px 0;line-height:1.6}
-.btn{display:inline-block;padding:14px 25px;background:#fff;color:#1455b8;border-radius:7px;text-decoration:none;font-weight:bold}
-.section{padding:55px 8%}
-.section h2{font-size:30px;margin-bottom:12px}
-.sub{color:#64748b;margin-bottom:28px}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.job{background:#fff;padding:25px;border-radius:12px;border:1px solid #e5eaf2}
-.job h3{margin-bottom:12px;color:#1455b8}
-.job p{margin:9px 0;color:#526078}
-.apply{display:inline-block;margin-top:12px;padding:11px 18px;background:#1455b8;color:white;text-decoration:none;border-radius:6px}
-.info{background:#eaf2ff;padding:35px;border-radius:12px;line-height:1.8}
-footer{background:#102b52;color:white;text-align:center;padding:30px}
-@media(max-width:600px){header{padding:18px 5%;flex-direction:column;gap:15px}nav a{margin:0 7px;font-size:13px}.hero h1{font-size:34px}.hero{padding:60px 6%}.section{padding:40px 6%}}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+header{
+  background:white;padding:13px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+  box-shadow:0 3px 15px #0001;position:sticky;
+  top:0;z-index:100
+}
+.logo{font-size:25px;font-weight:900;color:var(--purple)}
+.logo span{color:#d99700}
+.logo small{display:block;font-size:10px;letter-spacing:1px;color:#555}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:bold;font-size:14px}
+nav a:hover{color:#bc8500}
+.btn{
+  display:inline-block;background:var(--gold);color:var(--deep);
+  padding:13px 22px;border-radius:30px;font-weight:bold;
+  border:0;transition:.2s
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-purple{background:var(--purple);color:white}
+.hero{
+  background:linear-gradient(115deg,#25003e,#7100a4,#40005e);
+  color:white;padding:75px 6%;display:grid;
+  grid-template-columns:1.5fr 1fr;gap:35px;align-items:center
+}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.1;margin:18px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;line-height:1.7;color:#f4eafa}
+.tag{
+  background:var(--gold);color:var(--deep);
+  padding:9px 18px;border-radius:25px;font-weight:bold
+}
+.hero-box{
+  background:#ffffff16;border:1px solid #ffffff55;
+  padding:28px;border-radius:22px;backdrop-filter:blur(5px)
+}
+.hero-box h2{color:var(--gold);margin-bottom:18px}
+.hero-box p{font-size:16px;margin:10px 0}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:28px 5%;background:var(--light);text-align:center;gap:15px
+}
+.stats h2{color:var(--purple);font-size:27px}
+.stats p{font-size:14px;margin-top:5px}
+section{padding:65px 6%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:34px;color:var(--purple)}
+.section-title p{margin-top:10px;color:#666}
+.services,.jobs,.benefits{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px
+}
+.service,.job,.benefit{
+  background:white;border:1px solid #eee;padding:25px 15px;
+  text-align:center;border-radius:16px;
+  box-shadow:0 4px 15px #35004b12
+}
+.service:hover,.job:hover{border-color:var(--gold);transform:translateY(-4px)}
+.service .emoji,.job .emoji{font-size:35px}
+.service h3,.job h3{margin:12px 0;color:var(--purple)}
+.job p,.service p{font-size:14px;color:#666;line-height:1.5}
+.job button{margin-top:15px}
+.purple-section{background:var(--purple);color:white}
+.purple-section .section-title h2{color:var(--gold)}
+.benefit{color:var(--text)}
+.benefit h3{color:var(--purple);margin-bottom:9px}
+.candidate{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:35px;align-items:center;background:var(--light);
+  border-radius:22px;padding:35px
+}
+.candidate h2{color:var(--purple);font-size:32px;margin-bottom:15px}
+.candidate li{margin:13px 0;line-height:1.5}
+.review-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+}
+.review{
+  background:white;border-radius:17px;overflow:hidden;
+  box-shadow:0 5px 20px #0001
+}
+.video-placeholder{
+  background:linear-gradient(135deg,#31004d,#8500a9);
+  color:white;height:190px;display:flex;
+  align-items:center;justify-content:center;
+  flex-direction:column;gap:12px
+}
+.video-placeholder span{font-size:48px}
+.review-info{padding:18px}
+.review-info h3{color:var(--purple);margin-bottom:8px}
+.review-info p{color:#666;font-size:14px}
+.review iframe{width:100%;aspect-ratio:16/9;border:0}
+.form-section{
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+  align-items:start
+}
+.form-card{
+  padding:30px;background:white;border-radius:20px;
+  box-shadow:0 5px 25px #0002
+}
+.form-card h2{color:var(--purple);margin-bottom:20px}
+input,select,textarea{
+  width:100%;padding:14px;margin-bottom:14px;
+  border:1px solid #ddd;border-radius:9px;
+  font-size:15px;background:#fff
+}
+textarea{min-height:100px;resize:vertical}
+label{display:block;font-weight:bold;margin-bottom:7px;font-size:14px}
+.contact{
+  background:linear-gradient(120deg,#26003e,#65008c);
+  color:white;text-align:center
+}
+.contact h2{font-size:35px;color:var(--gold);margin-bottom:15px}
+.contact p{margin:12px}
+footer{
+  background:#1d002e;color:white;text-align:center;
+  padding:28px 15px;font-size:14px;line-height:2
+}
+.whatsapp{
+  position:fixed;right:20px;bottom:20px;
+  background:#20c767;color:white;padding:15px 20px;
+  border-radius:40px;font-weight:bold;z-index:200;
+  box-shadow:0 5px 15px #0003
+}
+.notice{font-size:12px;color:#777;line-height:1.5}
+@media(max-width:850px){
+  .hero,.candidate,.form-section{grid-template-columns:1fr}
+  .services,.jobs,.benefits{grid-template-columns:repeat(2,1fr)}
+  .review-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav{gap:12px}
+}
+@media(max-width:520px){
+  header{justify-content:center}
+  nav{justify-content:center;font-size:12px}
+  .services,.jobs,.benefits,.review-grid{grid-template-columns:1fr 1fr}
+  section{padding:45px 5%}
+  .hero{padding:50px 5%}
+  .hero-box{padding:20px}
+  .section-title h2{font-size:27px}
+  .whatsapp{right:10px;bottom:10px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">HIRE UP INDORE</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#jobs">Jobs</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
+  <a href="#" class="logo">
+    HIRE <span>UP</span> INDORE
+    <small>JOB PLACEMENT | RECRUITMENT | CAREER SUPPORT</small>
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#register">Register</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<section class="hero" id="home">
-<h1>Find Your Dream Job in Indore</h1>
-<p>Discover verified career opportunities. Get guidance, training and take the next step towards your future.</p>
-<a class="btn" href="#jobs">Explore Latest Jobs →</a>
+<!-- HERO -->
+<div class="hero" id="home">
+  <div>
+    <span class="tag">YOUR CAREER. OUR SUPPORT.</span>
+    <h1>Build Your Future With <span>Hire Up Indore</span></h1>
+    <p>
+      Find your future-making job in your preferred field.
+      Explore opportunities in Banking, BPO, Brands, Work From Home
+      and Finance.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn" href="#jobs">Explore Jobs →</a>
+      <a class="btn btn-purple" href="#register">Register Now</a>
+    </div>
+  </div>
+  <div class="hero-box">
+    <h2>WHY CHOOSE US?</h2>
+    <p>✔ Training Support</p>
+    <p>✔ Quick Placement Assistance</p>
+    <p>✔ Verified Hiring Opportunities</p>
+    <p>✔ No Sales / No Target Opportunities</p>
+    <p>✔ Multiple Job Locations</p>
+    <p>✔ Work From Home Options</p>
+    <p>✔ Career Guidance</p>
+    <p>✔ Joining Support</p>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div><h2>1000+</h2><p>Candidates Assisted</p></div>
+  <div><h2>100+</h2><p>Hiring Opportunities</p></div>
+  <div><h2>Verified</h2><p>Job Opportunities</p></div>
+  <div><h2>Ongoing</h2><p>Career Support</p></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>Complete recruitment and career support solutions under one roof.</p>
+  </div>
+  <div class="services">
+    <div class="service"><div class="emoji">🎯</div><h3>Job Placement</h3><p>Job search and placement assistance.</p></div>
+    <div class="service"><div class="emoji">👥</div><h3>Recruitment</h3><p>Hiring support for companies and candidates.</p></div>
+    <div class="service"><div class="emoji">🎓</div><h3>Training</h3><p>Interview and job-readiness training.</p></div>
+    <div class="service"><div class="emoji">💼</div><h3>Fresher Hiring</h3><p>Career opportunities for freshers.</p></div>
+    <div class="service"><div class="emoji">🏢</div><h3>Experienced Hiring</h3><p>Opportunities for experienced professionals.</p></div>
+    <div class="service"><div class="emoji">🎤</div><h3>Interview Preparation</h3><p>Interview guidance and practice.</p></div>
+    <div class="service"><div class="emoji">🧭</div><h3>Career Guidance</h3><p>Support in choosing career paths.</p></div>
+    <div class="service"><div class="emoji">🤝</div><h3>Corporate Hiring</h3><p>Recruitment solutions for employers.</p></div>
+  </div>
 </section>
 
-<section class="section" id="jobs">
-<h2>Latest Job Openings</h2>
-<p class="sub">Explore career opportunities with Hire Up Indore.</p>
-<div class="jobs">
-<div class="job">
-<h3>Customer Support Executive</h3>
-<p>📍 Indore</p><p>💰 Salary: ₹12,000–₹18,000</p><p>Experience: Fresher</p>
-<a class="apply" href="#contact">Apply Now</a>
-</div>
-<div class="job">
-<h3>Technical Support Executive</h3>
-<p>📍 Indore</p><p>💰 Salary: ₹15,000–₹22,000</p><p>Experience: 0–2 Years</p>
-<a class="apply" href="#contact">Apply Now</a>
-</div>
-<div class="job">
-<h3>Back Office Executive</h3>
-<p>📍 Indore</p><p>💰 Salary: ₹11,000–₹16,000</p><p>Experience: Fresher</p>
-<a class="apply" href="#contact">Apply Now</a>
-</div>
-</div>
-<p style="margin-top:18px;color:#64748b">Sample job listings – confirm vacancies and salary with HR before publishing.</p>
+<!-- JOBS -->
+<section id="jobs" class="purple-section">
+  <div class="section-title">
+    <h2>Explore Job Categories</h2>
+    <p>Find opportunities according to your skills and interests.</p>
+  </div>
+  <div class="jobs">
+    <div class="job"><div class="emoji">🏦</div><h3>Banking Jobs</h3><p>Banking and relationship roles.</p><button class="btn" onclick="apply('Banking')">Apply Now</button></div>
+    <div class="job"><div class="emoji">🎧</div><h3>BPO Jobs</h3><p>Customer support and backend processes.</p><button class="btn" onclick="apply('BPO')">Apply Now</button></div>
+    <div class="job"><div class="emoji">🛍️</div><h3>Brand Jobs</h3><p>Brand and e-commerce opportunities.</p><button class="btn" onclick="apply('Brands')">Apply Now</button></div>
+    <div class="job"><div class="emoji">💻</div><h3>Work From Home</h3><p>Remote job opportunities.</p><button class="btn" onclick="apply('Work From Home')">Apply Now</button></div>
+    <div class="job"><div class="emoji">💰</div><h3>Finance Jobs</h3><p>Finance and banking operations.</p><button class="btn" onclick="apply('Finance')">Apply Now</button></div>
+    <div class="job"><div class="emoji">🌟</div><h3>Freshers Jobs</h3><p>Start your professional journey.</p><button class="btn" onclick="apply('Fresher')">Apply Now</button></div>
+    <div class="job"><div class="emoji">💼</div><h3>Experienced Jobs</h3><p>Advance your career.</p><button class="btn" onclick="apply('Experienced')">Apply Now</button></div>
+    <div class="job"><div class="emoji">📞</div><h3>Customer Support</h3><p>Voice and non-voice roles.</p><button class="btn" onclick="apply('Customer Support')">Apply Now</button></div>
+  </div>
 </section>
 
-<section class="section" id="about">
-<div class="info">
-<h2>About Hire Up Indore</h2>
-<p>Hire Up Indore helps job seekers discover career opportunities and connect with recruitment guidance. Our goal is to make the job search journey easier and more accessible.</p>
-</div>
+<!-- CANDIDATE -->
+<section id="about">
+  <div class="candidate">
+    <div>
+      <h2>Stylish Candidates. Strong Careers.</h2>
+      <p>We help candidates prepare for professional opportunities and take the next step in their careers.</p>
+      <ul>
+        <li>✔ Resume and interview guidance</li>
+        <li>✔ Professional communication support</li>
+        <li>✔ Fresher and experienced opportunities</li>
+        <li>✔ Training and placement assistance</li>
+        <li>✔ Candidate joining support</li>
+      </ul>
+      <a class="btn btn-purple" href="#register">Start Your Journey</a>
+    </div>
+    <div class="hero-box" style="background:var(--purple);color:white">
+      <h2>YOUR DREAM JOB STARTS HERE!</h2>
+      <p>Build confidence. Develop skills. Discover opportunities.</p>
+      <p>Hire Up Indore — Your Career Support Partner.</p>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="contact">
-<h2>Start Your Career Journey</h2>
-<p class="sub">Contact our HR team for current openings and application details.</p>
-<a class="apply" href="https://wa.me/" target="_blank">Contact on WhatsApp</a>
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-title">
+    <h2>Student Success Stories</h2>
+    <p>Real experiences and career journeys shared by our candidates.</p>
+  </div>
+  <div class="review-grid" id="reviewGrid">
+    <div class="review">
+      <div class="video-placeholder"><span>▶</span>Student Review Video 1</div>
+      <div class="review-info"><h3>Candidate Success Story</h3><p>Student review video coming soon.</p></div>
+    </div>
+    <div class="review">
+      <div class="video-placeholder"><span>▶</span>Student Review Video 2</div>
+      <div class="review-info"><h3>Placement Experience</h3><p>Student review video coming soon.</p></div>
+    </div>
+    <div class="review">
+      <div class="video-placeholder"><span>▶</span>Student Review Video 3</div>
+      <div class="review-info"><h3>Training Experience</h3><p>Student review video coming soon.</p></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:28px">
+    <a class="btn btn-purple" href="https://wa.me/918982456359?text=I%20want%20to%20share%20my%20student%20review%20video." target="_blank">
+      🎥 Submit Your Review Video
+    </a>
+    <p class="notice" style="margin-top:12px">Student videos will be reviewed and published after permission and approval.</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="purple-section">
+  <div class="section-title">
+    <h2>Why Candidates Choose Us</h2>
+    <p>Support at every step of your career journey.</p>
+  </div>
+  <div class="benefits">
+    <div class="benefit"><h3>🎓 Training Support</h3><p>Prepare for interviews and workplace expectations.</p></div>
+    <div class="benefit"><h3>⚡ Quick Response</h3><p>Stay informed about relevant opportunities.</p></div>
+    <div class="benefit"><h3>🤝 Career Guidance</h3><p>Get guidance for your next career step.</p></div>
+    <div class="benefit"><h3>💼 Joining Support</h3><p>Assistance through the recruitment process.</p></div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register">
+  <div class="section-title">
+    <h2>Register As A Candidate</h2>
+    <p>Start your job journey with Hire Up Indore.</p>
+  </div>
+  <div class="form-section">
+    <div>
+      <h2 style="color:var(--purple);margin-bottom:15px">Let's Build Your Career!</h2>
+      <p style="line-height:1.8">Fill in your details. Our HR team can contact you on WhatsApp to discuss suitable job opportunities.</p>
+      <br>
+      <p>✔ Simple registration</p>
+      <p>✔ Job preference selection</p>
+      <p>✔ HR communication</p>
+      <p>✔ Training and interview support</p>
+    </div>
+    <div class="form-card">
+      <h2>Candidate Registration Form</h2>
+      <form id="candidateForm">
+        <label>Full Name *</label>
+        <input id="name" required placeholder="Enter your full name">
+        <label>Mobile Number *</label>
+        <input id="phone" required type="tel" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digit mobile number">
+        <label>Qualification *</label>
+        <select id="qualification" required>
+          <option value="">Select Qualification</option>
+          <option>10th Pass</option>
+          <option>12th Pass</option>
+          <option>Graduate</option>
+          <option>Post Graduate</option>
+          <option>Diploma</option>
+          <option>Other</option>
+        </select>
+        <label>Experience</label>
+        <select id="experience">
+          <option>Fresher</option>
+          <option>6 Months - 1 Year</option>
+          <option>1 - 3 Years</option>
+          <option>3+ Years</option>
+        </select>
+        <label>Preferred Job Category *</label>
+        <select id="category" required>
+          <option value="">Select Job Category</option>
+          <option>Banking</option>
+          <option>BPO</option>
+          <option>Brands</option>
+          <option>Work From Home</option>
+          <option>Finance</option>
+          <option>Customer Support</option>
+          <option>Other</option>
+        </select>
+        <label>Preferred Location</label>
+        <input id="location" placeholder="Your preferred location">
+        <label>Additional Details</label>
+        <textarea id="details" placeholder="Tell us about your job preference"></textarea>
+        <button class="btn btn-purple" type="submit" style="width:100%">Submit Registration →</button>
+        <p class="notice">By submitting, you agree to be contacted about recruitment opportunities. Your information will be shared with HR through WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Connect With Hire Up Indore</h2>
+  <p>Your career. Our support.</p>
+  <p>📱 WhatsApp / HR: +91 8982456359</p>
+  <p>📍 Indore, Madhya Pradesh</p>
+  <br>
+  <a class="btn" href="https://wa.me/918982456359" target="_blank">Chat With HR on WhatsApp</a>
 </section>
 
 <footer>
-<h3>HIRE UP INDORE</h3>
-<p style="margin-top:10px">Your Career. Our Priority.</p>
-<p style="margin-top:10px">© 2026 Hire Up Indore. All Rights Reserved.</p>
+  <h2>HIRE UP INDORE</h2>
+  <p>JOB PLACEMENT | RECRUITMENT | CAREER SUPPORT</p>
+  <p>Helping Candidates Discover Career Opportunities.</p>
+  <p>© 2026 Hire Up Indore. All Rights Reserved.</p>
 </footer>
+
+<a class="whatsapp" href="https://wa.me/918982456359" target="_blank">☘ WhatsApp HR</a>
+
+<script>
+const HR_NUMBER = "918982456359";
+
+function apply(category) {
+  const message = "Hello Hire Up Indore, I am interested in " +
+    category + " job opportunities. Please share details.";
+  window.open("https://wa.me/" + HR_NUMBER +
+    "?text=" + encodeURIComponent(message), "_blank");
+}
+
+document.getElementById("candidateForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const data = {
+    name:document.getElementById("name").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    qualification:document.getElementById("qualification").value,
+    experience:document.getElementById("experience").value,
+    category:document.getElementById("category").value,
+    location:document.getElementById("location").value.trim(),
+    details:document.getElementById("details").value.trim()
+  };
+
+  if(!/^[6-9][0-9]{9}$/.test(data.phone)){
+    alert("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  const message =
+`NEW CANDIDATE REGISTRATION
+Name: ${data.name}
+Mobile: ${data.phone}
+Qualification: ${data.qualification}
+Experience: ${data.experience}
+Job Category: ${data.category}
+Location: ${data.location}
+Details: ${data.details}`;
+
+  window.open("https://wa.me/" + HR_NUMBER +
+    "?text=" + encodeURIComponent(message), "_blank");
+});
+</script>
+
 </body>
 </html>
