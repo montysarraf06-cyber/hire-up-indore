@@ -164,6 +164,13 @@ footer{
   .section-title h2{font-size:27px}
   .whatsapp{right:10px;bottom:10px}
 }
+
+.photo-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.photo-card{overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 5px 20px #0001}
+.photo-card img{display:block;width:100%;height:260px;object-fit:cover}
+@media(max-width:850px){.photo-gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.photo-gallery{grid-template-columns:repeat(2,1fr);gap:10px}.photo-card img{height:190px}}
+
 </style>
 </head>
 <body>
@@ -315,6 +322,21 @@ footer{
       <div class="review-info"><h3>Hire Up Indore – Video 4</h3><p>Watch our latest video.</p></div>
     </div>
   </div>
+
+  <div class="section-title" style="margin-top:45px">
+    <h2>Photo Gallery</h2>
+    <p>Moments and memories from Hire Up Indore.</p>
+  </div>
+  <div class="photo-gallery">
+    <div class="photo-card"><img src="IMG_193D1B6C-ADE3-4E7C-88BA-A5C41FADDE15.jpeg" alt="Hire Up Indore photo 1" loading="lazy"></div>
+    <div class="photo-card"><img src="IMG_959D826C-09D9-4153-B630-D437E37A3BE1.jpeg" alt="Hire Up Indore photo 2" loading="lazy"></div>
+    <div class="photo-card"><img src="IMG_B3D6A5C8-6BE1-4344-9086-1585D701B6A0.jpeg" alt="Hire Up Indore photo 3" loading="lazy"></div>
+    <div class="photo-card"><img src="IMG_D3C26A81-AEA3-458C-9AE5-73D820724791.jpeg" alt="Hire Up Indore photo 4" loading="lazy"></div>
+    <div class="photo-card"><img src="IMG_E095130D-9F18-4835-A618-CF2C9C80F8E6.jpeg" alt="Hire Up Indore photo 5" loading="lazy"></div>
+    <div class="photo-card"><img src="IMG_ED218A3A-8710-4186-BB7A-DE9FC91EB43F.jpeg" alt="Hire Up Indore photo 6" loading="lazy"></div>
+    <div class="photo-card"><img src="IMG_F952BE2E-BB31-45CB-9098-DBD6DEB01C72.jpeg" alt="Hire Up Indore photo 7" loading="lazy"></div>
+  </div>
+
   <div style="text-align:center;margin-top:28px">
     <a class="btn btn-purple" href="https://wa.me/918982456359?text=I%20want%20to%20share%20my%20student%20review%20video." target="_blank">
       🎥 Submit Your Review Video
